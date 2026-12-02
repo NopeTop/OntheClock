@@ -7,6 +7,7 @@ public class EnablePuzzle : MonoBehaviour
     // Start is called before the first frame update
     public GameObject puzzle;
     public static bool canPuzzle = true;
+    public SpriteRenderer sprite;
     private void OnMouseDown()
     {
         if (canPuzzle)

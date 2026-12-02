@@ -26,12 +26,22 @@ public class GearDragNDrop : MonoBehaviour
     {
         isHolding = true;
     }
-    
+
+    public void OnMouseEnter()
+    {
+        this.transform.localScale = this.transform.localScale * 1.1f;
+    }
+    public void OnMouseExit()
+    {
+        this.transform.localScale = this.transform.localScale / 1.1f;
+    }
     public void Update()
     {
         if (isHolding && OverNode == false && canCreate)
         {
-            Instantiate(this.gameObject, this.GearStartPos.position, this.transform.rotation, gameBox.transform);
+            
+            GameObject Obj = Instantiate(this.gameObject, this.GearStartPos.position, this.transform.rotation, gameBox.transform);
+            Obj.transform.localScale = Obj.transform.localScale / 1.1f;
             canCreate = false;
         }
         if (isHolding)

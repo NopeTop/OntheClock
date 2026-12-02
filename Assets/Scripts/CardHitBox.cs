@@ -10,10 +10,21 @@ public class CardHitBox : MonoBehaviour
     public int number;
     [SerializeField] public cardCollection collecter;
     public Text text;
+    public GameObject parent;
+    public GameObject score;
+    public void OnMouseEnter()
+    {
+        this.transform.localScale = this.transform.localScale * 1.1f;
+    }
+    public void OnMouseExit()
+    {
+        this.transform.localScale = this.transform.localScale / 1.1f;
+    }
     private void OnMouseDown()
     {
         collecter.CardChoice(number, cardCollection.MachineCards);
-        SceneManager.LoadScene("BreakRoom");
+        score.SetActive(true);
+        parent.SetActive(false);
     }
     public void rename()
     {

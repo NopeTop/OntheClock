@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class cardCollection : MonoBehaviour
 {
-    public static List<string> MachineCards = new List<string> {"card1","card2","card3","card4","card5"};
+    public static List<string> MachineCards = new List<string> {"FuseBox","Tiles"};
     public static List<string> ModdifireCards = new List<string> {"Rush Hour","shortFuse","Budget Cuts","BurnOut","Decaf"};
 
     private List<string> advailableCards;

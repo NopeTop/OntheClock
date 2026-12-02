@@ -15,9 +15,22 @@ public class TimingPuzzle : MonoBehaviour
     [SerializeField] public Timer Fix;
     private bool isActive;
     public GameObject isBroke;
+    public ColorBlock FirstColor;
+
+    private float lowEnd = 1.5f;
+    private float highEnd = 2.5f;
+
     public void Start()
     {
-        
+        foreach(string x in CardList.cards)
+        { 
+            if(x == "shortFuse")
+            {
+                lowEnd *= 1.5f;
+                highEnd *= 1.5f;
+            }
+            FirstColor = skillBars[0].colors;
+        }
     }
     public void StartPuzzle()
     {
@@ -28,8 +41,14 @@ public class TimingPuzzle : MonoBehaviour
         for(int i = 0; i < Times.Length; i++)
         {
             Times[i] = Random.Range(0f,4f);
-            TimeSpeed[i] = Random.Range(1.5f,2.5f);
+            TimeSpeed[i] = Random.Range(lowEnd,highEnd);
             skillBars[i].value = Times[i];
+        }
+        for(int x = 0; x < Times.Length;x++)
+        {
+            ColorBlock cb = skillBars[x].colors;
+            cb.normalColor = Color.red;
+            skillBars[x].colors = cb;
         }
     }
 
@@ -59,12 +78,20 @@ public class TimingPuzzle : MonoBehaviour
             {
                 if (CurrentSwitch == 3)
                 {
+                    ColorBlock cb = skillBars[CurrentSwitch].colors;
+                    cb.normalColor = Color.green;
+                    skillBars[CurrentSwitch].colors = cb;
                     isBroke.GetComponent<BrokenCheck>().isBorked = false;
                     Fix.fixMachine(isBroke);
                     isActive = false;
                 }
                 else
+                {
+                    ColorBlock cb = skillBars[CurrentSwitch].colors;
+                    cb.normalColor = Color.green;
+                    skillBars[CurrentSwitch].colors = cb;
                     CurrentSwitch++;
+                }
                 skillBars[CurrentSwitch].value = Times[CurrentSwitch];
                 Debug.Log("works "+ CurrentSwitch);
                 

@@ -6,6 +6,8 @@ using UnityEngine.SceneManagement;
 
 public class Timer : MonoBehaviour
 {
+    public float score = 100;
+
     public Slider ClockTime;
     public float maxTime = 30f;
     public float TowerStability = 30f;
@@ -27,6 +29,11 @@ public class Timer : MonoBehaviour
     public GameObject[] Machines;
     public bool[] is_broken;
 
+    public int numberOfMachines;
+    public GameObject[] unaddedMachines;
+
+    public scoreCounter scoreCounter;
+
     public GameObject CardSelection;
     private void Start()
     {
@@ -39,17 +46,24 @@ public class Timer : MonoBehaviour
         {
             if (x.Equals("Rush Hour"))
             {
-                TimeDialation *= 1.25f;
+                TimeDialation *= 1.4f;
             }
             else if (x.Equals("Budget Cuts"))
             {
-                difficulty *= .8f;
+                difficulty *= .7f;
             }
             else if (x.Equals("Decaf"))
             {
-                RecoveryRate *= .8f;
+                RecoveryRate *= .7f;
             }
-
+            else if (x.Equals("FuseBox"))
+            {
+                Machines[0] = unaddedMachines[0];
+            }
+            else if (x.Equals("Tiles"))
+            {
+                Machines[1] = unaddedMachines[1];
+            }
         }
 
     }
@@ -72,21 +86,24 @@ public class Timer : MonoBehaviour
                 timer = 0;
                 for (int i = 0; i < Machines.Length; i++)
                 {
-                    if (is_broken[i] == false)
+                    if (Machines[i] != null)
                     {
-                        int chanceToBreak = Random.Range(1, durability[i]);
-                        if (chanceToBreak == 1)
+                        if (is_broken[i] == false)
                         {
-                            durability[i] = 10;
-                            is_broken[i] = true;
-                            amountBroken++;
-                            Machines[i].GetComponent<BrokenCheck>().isBorked = true;
+                            int chanceToBreak = Random.Range(1, durability[i]);
+                            if (chanceToBreak == 1)
+                            {
+                                durability[i] = Random.Range(9,13);
+                                is_broken[i] = true;
+                                amountBroken++;
+                                Machines[i].GetComponent<BrokenCheck>().isBorked = true;
 
 
-                        }
-                        else
-                        {
-                            durability[i]--;
+                            }
+                            else
+                            {
+                                durability[i]--;
+                            }
                         }
                     }
                 }
@@ -98,6 +115,7 @@ public class Timer : MonoBehaviour
         }
         TowerStability -= Time.deltaTime * (TimeDialation * (amountBroken/machineWeight));
         ClockTime.value = TowerStability;
+        score -= Time.deltaTime * .5f;
         if(TowerStability <= 0 )
         {
             CardList.cards.Clear();
@@ -128,7 +146,13 @@ public class Timer : MonoBehaviour
             {
                 is_broken[i] = false;
                 amountBroken--;
+
+                x.GetComponent<BrokenCheck>().isBorked = false;
                 break;
+            }
+            else
+            {
+                durability[i] += 2;
             }
         }
     }
@@ -137,6 +161,7 @@ public class Timer : MonoBehaviour
     {
         wincondition = true;
         CardSelection.SetActive(true);
+        scoreCounter.Score = (int)score;
         CardSelection.GetComponent<cardCollection>().disableMachines();
 
     }

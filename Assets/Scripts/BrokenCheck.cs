@@ -8,18 +8,25 @@ public class BrokenCheck : MonoBehaviour
     public bool isBorked = false;
     private bool OneWayGate = true;
     [SerializeField] public TimingPuzzle startGame;
+    [SerializeField] public tilesPuzzle startGameTile;
     private void Update()
     {
-        if (isBorked & OneWayGate)
+        if (isBorked & OneWayGate & startGame != null)
         {
             Enabler.color = Color.red;
             OneWayGate = false;
             startGame.StartPuzzle();
 
         }
-        else if(isBorked == false)
+        if(startGameTile != null & isBorked & OneWayGate)
         {
-            Enabler.color = Color.cyan;
+            startGameTile.startGame();
+            Enabler.color = Color.red;
+            OneWayGate = false;
+        }
+        if(isBorked == false)
+        {
+            Enabler.color = Color.white;
             OneWayGate = true;
         }
     }
