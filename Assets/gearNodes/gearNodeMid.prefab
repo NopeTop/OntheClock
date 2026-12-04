@@ -123,6 +123,22 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 348496242864070454}
     m_Modifications:
+    - target: {fileID: 393175617181247918, guid: 5ebbd41059c93e848a6dbcc97636ed44, type: 3}
+      propertyPath: m_Color.b
+      value: 0.41509432
+      objectReference: {fileID: 0}
+    - target: {fileID: 393175617181247918, guid: 5ebbd41059c93e848a6dbcc97636ed44, type: 3}
+      propertyPath: m_Color.g
+      value: 0.41509432
+      objectReference: {fileID: 0}
+    - target: {fileID: 393175617181247918, guid: 5ebbd41059c93e848a6dbcc97636ed44, type: 3}
+      propertyPath: m_Color.r
+      value: 0.41509432
+      objectReference: {fileID: 0}
+    - target: {fileID: 393175617181247918, guid: 5ebbd41059c93e848a6dbcc97636ed44, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8007507927790651157, guid: 5ebbd41059c93e848a6dbcc97636ed44, type: 3}
       propertyPath: m_Name
       value: MidGear (1)
@@ -185,11 +201,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8007507927790651166, guid: 5ebbd41059c93e848a6dbcc97636ed44, type: 3}
       propertyPath: m_Color.b
-      value: 0.5411765
+      value: 0.4756894
       objectReference: {fileID: 0}
     - target: {fileID: 8007507927790651166, guid: 5ebbd41059c93e848a6dbcc97636ed44, type: 3}
       propertyPath: m_Color.g
-      value: 0.6117647
+      value: 0.5377358
+      objectReference: {fileID: 0}
+    - target: {fileID: 8007507927790651166, guid: 5ebbd41059c93e848a6dbcc97636ed44, type: 3}
+      propertyPath: m_Color.r
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8007507927790651166, guid: 5ebbd41059c93e848a6dbcc97636ed44, type: 3}
       propertyPath: m_SortingOrder

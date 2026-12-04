@@ -17,4 +17,8 @@ public class EnablePuzzle : MonoBehaviour
         }
 
     }
+    public void Start()
+    {
+        canPuzzle = true;
+    }
 }

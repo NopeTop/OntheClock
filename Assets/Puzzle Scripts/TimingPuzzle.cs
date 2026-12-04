@@ -72,36 +72,39 @@ public class TimingPuzzle : MonoBehaviour
         {
             Back = true;
         }
-        if(Input.GetKeyDown("space"))
+    }
+
+    public void CheckRight()
+    {
+        if (time < Times[CurrentSwitch] + .2 && time > Times[CurrentSwitch] - .2)
         {
-            if(time < Times[CurrentSwitch]+.2 && time > Times[CurrentSwitch]-.2)
+            if (CurrentSwitch == 3)
             {
-                if (CurrentSwitch == 3)
-                {
-                    ColorBlock cb = skillBars[CurrentSwitch].colors;
-                    cb.normalColor = Color.green;
-                    skillBars[CurrentSwitch].colors = cb;
-                    isBroke.GetComponent<BrokenCheck>().isBorked = false;
-                    Fix.fixMachine(isBroke);
-                    isActive = false;
-                }
-                else
-                {
-                    ColorBlock cb = skillBars[CurrentSwitch].colors;
-                    cb.normalColor = Color.green;
-                    skillBars[CurrentSwitch].colors = cb;
-                    CurrentSwitch++;
-                }
-                skillBars[CurrentSwitch].value = Times[CurrentSwitch];
-                Debug.Log("works "+ CurrentSwitch);
-                
+                ColorBlock cb = skillBars[CurrentSwitch].colors;
+                cb.normalColor = Color.green;
+                skillBars[CurrentSwitch].colors = cb;
+                isBroke.GetComponent<BrokenCheck>().isBorked = false;
+                Fix.fixMachine(isBroke);
+                isActive = false;
             }
             else
             {
-                if(CurrentSwitch > 0)
-                    CurrentSwitch--;
-                skillBars[CurrentSwitch].value = Times[CurrentSwitch];
+                ColorBlock cb = skillBars[CurrentSwitch].colors;
+                cb.normalColor = Color.green;
+                skillBars[CurrentSwitch].colors = cb;
+                CurrentSwitch++;
+                time = 0;
             }
+            skillBars[CurrentSwitch].value = Times[CurrentSwitch];
+            Debug.Log("works " + CurrentSwitch);
+
+        }
+        else
+        {
+            if (CurrentSwitch > 0)
+                CurrentSwitch--;
+            skillBars[CurrentSwitch].value = Times[CurrentSwitch];
         }
     }
 }
+

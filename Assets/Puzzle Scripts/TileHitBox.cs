@@ -31,7 +31,7 @@ public class TileHitBox : MonoBehaviour
 
         if(x == tilesPuzzle.endCord[1] && y == tilesPuzzle.endCord[0])
         {
-            correct.transform.position = this.transform.position;
+            correct.GetComponent<SpriteRenderer>().color = Color.red;
         }
     }
 }

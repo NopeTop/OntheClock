@@ -76,6 +76,9 @@ public class Timer : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.DownArrow))
         {
             LoadWin();
+        }if (Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            SceneManager.LoadScene("ClockTowerRoom");
         }
         if (wincondition == false)
         {
