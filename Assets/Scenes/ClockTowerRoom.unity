@@ -4836,7 +4836,7 @@ MonoBehaviour:
   GearBox: {fileID: 1331286978}
   wincondition: 0
   timer: 0
-  difficulty: 0
+  difficulty: 4
   durability: 
   Machines:
   - {fileID: 258676340}

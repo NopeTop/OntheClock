@@ -24,6 +24,7 @@ public class scoreCounter : MonoBehaviour
         else if(Gate == true)
         {
             text.text = "" + Score;
+            CardList.score += Score;
             Button.SetActive(true);
             Gate = false;
         }
